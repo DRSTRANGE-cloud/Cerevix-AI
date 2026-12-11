@@ -154,7 +154,7 @@ a {
 }
 
 .page-transition {
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
     will-change: opacity, transform, filter;
 }

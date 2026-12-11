@@ -172,7 +172,7 @@ export default function Navbar() {
                     ) : (
                         <Link className="navbar__nav-item" to="/login">
                             Login
-                            <span className="navbar__get-started">Get started ↗</span>
+                            <span className="navbar__get-started"></span>
                         </Link>
                     )}
                 </div>
