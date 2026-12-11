@@ -4,11 +4,15 @@ import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
 import { useToast } from '../../../components/toast.context.js'
 import { getAtsSources } from '../../ats/services/ats.api.js'
+import { useAuth } from '../../auth/hooks/useAuth.js'
+import Login from '../../auth/pages/Login.jsx'
+import { AnimatePresence, motion as Motion } from 'framer-motion'
 
 const Home = () => {
 
     const { loading, generateReport, reports, getReports, removeReport, clearReports } = useInterview()
     const { showToast } = useToast()
+    const { user } = useAuth()
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const [ resumeFile, setResumeFile ] = useState(null)
@@ -16,15 +20,25 @@ const Home = () => {
     const [ atsSources, setAtsSources ] = useState([])
     const [ selectedAtsSource, setSelectedAtsSource ] = useState("")
     const [ formError, setFormError ] = useState("")
+    const [ authPrompt, setAuthPrompt ] = useState(false)
+    const [ lockVisible, setLockVisible ] = useState(false)
 
     const navigate = useNavigate()
 
     useEffect(() => {
+        if (!user) return
         getReports().catch((error) => showToast(error.message, "error"))
         getAtsSources()
             .then((data) => setAtsSources((data.sources || []).filter((source) => source.resume && source.jobDescription)))
             .catch(() => setAtsSources([]))
-    }, [ getReports, showToast ])
+    }, [ getReports, showToast, user ])
+
+    const requestUpload = (event) => {
+        if (user) return
+        event.preventDefault()
+        setLockVisible(true)
+        window.setTimeout(() => { setLockVisible(false); setAuthPrompt(true) }, 650)
+    }
 
     const handleAtsSourceChange = (event) => {
         const sourceId = event.target.value
@@ -199,7 +213,7 @@ const Home = () => {
                                 </span>
                                 <p className='dropzone__title'>Click to upload or drag &amp; drop</p>
                                 <p className='dropzone__subtitle'>{resumeFile ? resumeFile.name : resumeText ? "Using resume text from ATS scan" : "PDF only (Max 3MB)"}</p>
-                                <input onChange={handleFileChange} hidden type='file' id='resume' name='resume' accept='application/pdf,.pdf' />
+                                <input onClick={requestUpload} onChange={handleFileChange} hidden type='file' id='resume' name='resume' accept='application/pdf,.pdf' />
                             </label>
                         </div>
 
@@ -242,6 +256,11 @@ const Home = () => {
                     </button>
                 </div>
             </form>
+
+            <AnimatePresence>
+                {lockVisible && <Motion.div className="auth-lock-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}><Motion.div className="auth-lock" initial={{scale:.8,y:12}} animate={{scale:1,y:0}}><span>⌑</span><strong>Your resume is private</strong><small>Sign in to securely continue</small></Motion.div></Motion.div>}
+                {authPrompt && <div className="auth-modal-backdrop" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setAuthPrompt(false)}}><section className="auth-modal" role="dialog" aria-modal="true" aria-label="Sign in to upload your resume"><button className="auth-modal__close" onClick={()=>setAuthPrompt(false)} aria-label="Close sign in">×</button><Login onAuthenticated={()=>{setAuthPrompt(false);document.getElementById('resume')?.click()}} onCancel={()=>setAuthPrompt(false)} /></section></div>}
+            </AnimatePresence>
 
             {/* Recent Reports List */}
             {reports.length > 0 && (

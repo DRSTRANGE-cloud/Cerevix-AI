@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
 import { motion as Motion } from "framer-motion"
 import { useAuth } from "../features/auth/hooks/useAuth"
@@ -6,7 +6,7 @@ import { useToast } from "./toast.context"
 import "./navbar.scss"
 
 const NAV_ITEMS = [
-    { path: "/", label: "Plans", icon: "P" },
+    { path: "/plans", label: "Plans", icon: "P" },
     { path: "/dashboard", label: "Dashboard", icon: "D" },
     { path: "/ats", label: "ATS Engine", icon: "A" },
     { path: "/mock-interview", label: "Mock Interview", icon: "M" },
@@ -19,11 +19,21 @@ export default function Navbar() {
     const navigate = useNavigate()
     const [ showProfile, setShowProfile ] = useState(false)
     const [ mobileMenuOpen, setMobileMenuOpen ] = useState(false)
+    const profileRef = useRef(null)
     const displayName = user?.username || "User"
     const userEmail = user?.email || "Account"
 
-    const isActive = (path) => path === "/" ? pathname === "/" : pathname.startsWith(path)
-    const canGoBack = pathname !== "/"
+    const isActive = (path) => pathname.startsWith(path)
+    const canGoBack = false
+
+    useEffect(() => {
+        if (!showProfile) return
+        const closeOutside = (event) => { if (!profileRef.current?.contains(event.target)) setShowProfile(false) }
+        const closeEscape = (event) => { if (event.key === 'Escape') setShowProfile(false) }
+        document.addEventListener('pointerdown', closeOutside)
+        document.addEventListener('keydown', closeEscape)
+        return () => { document.removeEventListener('pointerdown', closeOutside); document.removeEventListener('keydown', closeEscape) }
+    }, [showProfile])
 
     const logout = async () => {
         try {
@@ -50,7 +60,7 @@ export default function Navbar() {
                         </button>
                     )}
                     <Link to="/" className="navbar__logo" aria-label="Cerevix AI home">
-                        <img src="/cerevix-logo.png" alt="Cerevix AI" className="navbar__logo-image" />
+                        <img src="/cerevix-logo.webp" alt="Cerevix AI" className="navbar__logo-image" />
                     </Link>
                 </div>
 
@@ -68,7 +78,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="navbar__right">
-                    <div className="navbar__profile-wrapper">
+                    {user ? <div className="navbar__profile-wrapper" ref={profileRef}>
                         <button
                             className="navbar__profile-button"
                             onClick={() => setShowProfile((value) => !value)}
@@ -97,7 +107,7 @@ export default function Navbar() {
                                 <button className="navbar__profile-logout" onClick={logout}>Logout</button>
                             </Motion.div>
                         )}
-                    </div>
+                    </div> : <Link className="navbar__nav-item" to="/login">Login <span className="navbar__get-started">Get started ↗</span></Link>}
                 </div>
 
                 <button

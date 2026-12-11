@@ -1,17 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, Navigate, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import FormField from '../../../components/FormField'
 import { useToast } from '../../../components/toast.context'
 import { loginSchema } from '../auth.schema'
 import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth'
 
-const Login = () => {
+const Login = ({ onAuthenticated, onCancel } = {}) => {
     const { checkingSession, isAuthenticated, loading, handleLogin } = useAuth()
     const { showToast } = useToast()
     const navigate = useNavigate()
+    const location = useLocation()
+    const destination = location.state?.from || '/plans'
     const [ serverError, setServerError ] = useState("")
     const [ showPassword, setShowPassword ] = useState(false)
     const {
@@ -33,7 +35,8 @@ const Login = () => {
         try {
             await handleLogin(values)
             showToast("Welcome back.", "success")
-            navigate('/')
+            if (onAuthenticated) onAuthenticated()
+            else navigate(destination, { replace: true })
         } catch (error) {
             setServerError(error.message)
         }
@@ -48,16 +51,16 @@ const Login = () => {
     }
 
     if (isAuthenticated) {
-        return <Navigate to="/" replace />
+        return onAuthenticated ? null : <Navigate to={destination} replace />
     }
 
     const isBusy = loading || isSubmitting
 
     return (
-        <main className="auth-page">
+        <main className={`auth-page ${onAuthenticated ? 'auth-page--modal' : ''}`}>
             <section className="form-container" aria-labelledby="login-title">
                 <div className="auth-copy">
-                    <img src='/cerevix-logo.png' alt='Cerevix AI' className='auth-logo' />
+                    <Link to="/" aria-label="Cerevix AI home"><img src='/cerevix-logo.webp' alt='Cerevix AI' className='auth-logo' /></Link>
                     <h1 id="login-title">Log in</h1>
                     <span>Continue building interview plans tailored to your resume and target roles.</span>
                 </div>
@@ -104,7 +107,7 @@ const Login = () => {
                         {isBusy ? "Logging in..." : "Login"}
                     </button>
                 </form>
-                <p className="auth-switch">Don't have an account? <Link to="/register">Register</Link></p>
+                <p className="auth-switch">Don't have an account? <Link to="/register" state={{ from: destination }}>Register</Link>{onCancel && <> · <button type="button" className="auth-cancel" onClick={onCancel}>Cancel</button></>}</p>
             </section>
         </main>
     )

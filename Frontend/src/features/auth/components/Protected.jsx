@@ -1,8 +1,9 @@
 import { useAuth } from "../hooks/useAuth";
-import { Navigate } from "react-router";
+import { Navigate, useLocation } from "react-router";
 
 const Protected = ({children}) => {
     const { checkingSession,user } = useAuth()
+    const location = useLocation()
 
 
     if(checkingSession){
@@ -14,7 +15,7 @@ const Protected = ({children}) => {
     }
 
     if(!user){
-        return <Navigate to={'/login'} replace />
+        return <Navigate to={'/login'} state={{ from: `${location.pathname}${location.search}${location.hash}` }} replace />
     }
     
     return children
