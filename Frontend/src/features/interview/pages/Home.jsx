@@ -147,7 +147,6 @@ const Home = () => {
         <div className='home-page'>
             {/* Page Header */}
             <header className='page-header'>
-                <span className="plans-kicker">CAREER PREPARATION WORKSPACE</span>
                 <h1>Prepare with clarity.<br/><span className='highlight'>Show up with confidence.</span></h1>
                 <p>Turn your resume, target roles and interview preparation into one intelligent career workspace.</p>
             </header>
@@ -236,9 +235,7 @@ const Home = () => {
 
                         {/* Info Box */}
                         <div className='info-box'>
-                            <span className='info-box__icon'>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" stroke="#1a1f27" strokeWidth="2" /><line x1="12" y1="16" x2="12.01" y2="16" stroke="#1a1f27" strokeWidth="2" /></svg>
-                            </span>
+                            
                             <p>Either a <strong>Resume</strong> or a <strong>Self Description</strong> is required to generate a personalized plan.</p>
                         </div>
                     </div>

@@ -14,16 +14,12 @@
     flex-direction: column;
     align-items: center;
     gap: var(--space-6, 2.5rem);
-    padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
-    background:
-        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(20, 184, 166, 0.18), transparent),
-        radial-gradient(ellipse 50% 60% at 90% 80%,  rgba(99, 102, 241, 0.08), transparent),
-        var(--color-bg);
+    padding: clamp(2rem, 4vw, 3.5rem) var(--layout-gutter);
 }
 
 /* ----- Page Header ----- */
 .page-header {
-    width: min(100%, 760px);
+    width: min(100%, var(--layout-reading));
     text-align: center;
     display: grid;
     gap: var(--space-3);
@@ -50,8 +46,8 @@
 
 /* ----- Main Interview Card ----- */
 .interview-card {
-    width: min(100%, 1120px);
-    background: linear-gradient(145deg, var(--surface-primary), #101a29);
+    width: min(100%, var(--layout-content));
+    background: linear-gradient(145deg, var(--surface-primary), color-mix(in srgb, var(--surface-primary) 55%, var(--bg-secondary)));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
     overflow: hidden;
@@ -517,7 +513,7 @@
 
 @media (max-width: 768px) {
     .home-page {
-        padding: var(--space-4, 1.25rem) var(--space-3, 0.75rem);
+        padding: var(--space-4, 1.25rem) var(--layout-gutter);
         gap: var(--space-4, 1.25rem);
     }
 
@@ -552,7 +548,7 @@
 
 @media (max-width: 480px) {
     .home-page {
-        padding: var(--space-3, 0.75rem) var(--space-2, 0.5rem);
+        padding: var(--space-3, 0.75rem) var(--layout-gutter);
         gap: var(--space-3, 0.75rem);
     }
 

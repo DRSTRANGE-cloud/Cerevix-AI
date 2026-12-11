@@ -2,36 +2,17 @@
 
 .mock-page {
     min-height: 100vh;
-    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+    padding-inline: var(--layout-gutter);
     position: relative;
-    overflow-x: hidden;
-    background:
-        radial-gradient(ellipse 70% 34% at 50% -8%, rgba(20, 184, 166, 0.13), transparent),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 28%),
-        var(--color-bg);
-
-    &::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: radial-gradient(
-            ellipse 800px 400px at 50% 0%,
-            rgba(20, 184, 166, 0.08) 0%,
-            transparent 70%
-        );
-        pointer-events: none;
-        z-index: -1;
-    }
 }
 
 // Hero Section
 .mock-hero {
-    width: min(100%, 1120px);
+    width: min(100%, var(--layout-content));
     margin: 0 auto var(--space-4);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
 
     &__content {
@@ -106,7 +87,7 @@
 
 // Start Section
 .mock-start-section {
-    width: min(100%, 860px);
+    width: min(100%, var(--layout-form));
     margin: 0 auto;
 
     > div:first-child {
@@ -288,7 +269,7 @@
 
 // Interview Layout
 .mock-layout {
-    width: min(100%, 1280px);
+    width: min(100%, var(--layout-wide));
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
@@ -833,7 +814,7 @@
 // Responsive adjustments
 @media (max-width: 860px) {
     .mock-page {
-        padding: var(--space-4) var(--space-3);
+        padding-block: var(--space-4);
     }
 
     .mock-hero {
@@ -858,7 +839,19 @@
 
 @media (max-width: 480px) {
     .mock-page {
-        padding: var(--space-3) var(--space-2);
+        padding-block: var(--space-3);
+    }
+
+    .mock-hero__stats {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-2);
+    }
+
+    .stat-card {
+        min-width: 0;
+
+        .stat-label { font-size: 0.68rem; letter-spacing: 0.03em; }
     }
 
     .stat-card {

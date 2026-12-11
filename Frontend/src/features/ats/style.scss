@@ -11,20 +11,16 @@
 .dashboard-page {
     width: 100%;
     min-height: 100vh;
-    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+    padding: clamp(2rem, 4vw, 3.5rem) var(--layout-gutter);
     display: flex;
     flex-direction: column;
     align-items: center;               /* centres ALL direct children */
     gap: var(--space-6, 2.5rem);
-    background:
-        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(20, 184, 166, 0.18), transparent),
-        radial-gradient(ellipse 50% 60% at 90% 80%,  rgba(99, 102, 241, 0.08), transparent),
-        var(--color-bg);
 }
 
 /* ----- Header ----- */
 .feature-header {
-    width: min(100%, 760px);
+    width: min(100%, var(--layout-reading));
     display: grid;
     gap: var(--space-2, 0.5rem);
     text-align: center;
@@ -33,7 +29,7 @@
         font-size: clamp(2.2rem, 6vw, 4rem);
         line-height: 1.05;
         letter-spacing: -0.03em;
-        background: linear-gradient(135deg, #fff 40%, rgba(20, 184, 166, 0.85));
+        background: var(--heading-gradient);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -113,7 +109,7 @@
 
 /* ----- ATS Form ----- */
 .ats-form {
-    width: min(100%, 760px);           /* matches header width */
+    width: min(100%, var(--layout-reading));
     display: grid;
     gap: var(--space-5, 1.75rem);
     background: var(--color-surface);
@@ -325,7 +321,7 @@
 
 /* ----- Feature Grid (results) ----- */
 .feature-grid {
-    width: min(100%, 1160px);          /* wider only for 2-col results */
+    width: min(100%, var(--layout-results));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4, 1.25rem);
@@ -493,7 +489,7 @@
     .feature-page,
     .mock-page,
     .dashboard-page {
-        padding: var(--space-4, 1.25rem) var(--space-3, 0.75rem);
+        padding: var(--space-4, 1.25rem) var(--layout-gutter);
         gap: var(--space-4, 1.25rem);
     }
 
@@ -529,7 +525,7 @@
     .feature-page,
     .mock-page,
     .dashboard-page {
-        padding: var(--space-3, 0.75rem) var(--space-2, 0.5rem);
+        padding: var(--space-3, 0.75rem) var(--layout-gutter);
     }
 
     .ats-form {

@@ -42,6 +42,17 @@
     --space-5: 1.5rem;
     --space-6: 2rem;
     --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.28);
+    --layout-reading: 760px;
+    --layout-content: 1120px;
+    --layout-results: 1160px;
+    --layout-wide: 1280px;
+    --layout-form: 860px;
+    --layout-gutter: clamp(1rem, 4vw, 2.5rem);
+    --heading-gradient: linear-gradient(110deg, var(--text-primary) 36%, var(--accent-primary) 112%);
+    --page-atmosphere:
+        radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in srgb, var(--accent-primary) 14%, transparent), transparent),
+        radial-gradient(ellipse 50% 60% at 90% 80%, color-mix(in srgb, var(--accent-secondary) 5%, transparent), transparent),
+        var(--color-bg);
 }
 
 [data-theme="light"] {
@@ -139,15 +150,7 @@ a {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-
-    background:
-        radial-gradient(ellipse 80% 40% at 50% -10%,
-            rgba(20, 184, 166, 0.18),
-            transparent),
-        radial-gradient(ellipse 50% 60% at 90% 80%,
-            rgba(99, 102, 241, 0.08),
-            transparent),
-        var(--color-bg);
+    background: var(--page-atmosphere);
 }
 
 .page-transition {
@@ -317,6 +320,10 @@ body {
 
 /* Responsive typography base improvements */
 @media (max-width: 768px) {
+    :root {
+        --layout-gutter: 0.75rem;
+    }
+
     html {
         font-size: 15px;
     }
@@ -327,6 +334,10 @@ body {
 }
 
 @media (max-width: 480px) {
+    :root {
+        --layout-gutter: 0.5rem;
+    }
+
     html {
         font-size: 14px;
     }

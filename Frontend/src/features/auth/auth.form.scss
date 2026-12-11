@@ -4,9 +4,7 @@
     display: grid;
     place-items: center;
     padding: var(--space-5);
-    background:
-        radial-gradient(circle at top left, rgba(13, 148, 136, 0.18), transparent 28rem),
-        var(--color-bg);
+    background: var(--page-atmosphere);
 }
 
 .form-container {
