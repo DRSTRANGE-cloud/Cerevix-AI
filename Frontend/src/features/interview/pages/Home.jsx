@@ -147,8 +147,9 @@ const Home = () => {
         <div className='home-page'>
             {/* Page Header */}
             <header className='page-header'>
-                <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
-                <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
+                <span className="plans-kicker">CAREER PREPARATION WORKSPACE</span>
+                <h1>Prepare with clarity.<br/><span className='highlight'>Show up with confidence.</span></h1>
+                <p>Turn your resume, target roles and interview preparation into one intelligent career workspace.</p>
             </header>
 
             {/* Main Card */}

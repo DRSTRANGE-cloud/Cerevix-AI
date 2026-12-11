@@ -320,7 +320,8 @@
     @media (max-width: 860px) {
         position: static;
         top: auto;
-        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
     }
 }
 
@@ -890,5 +891,9 @@
         .score-value {
             font-size: 1.5rem;
         }
+    }
+
+    .mock-sidebar {
+        grid-template-columns: 1fr;
     }
 }

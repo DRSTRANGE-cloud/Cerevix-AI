@@ -49,15 +49,15 @@
 }
 .bridge-panel select,
 .ats-form select {
-    background: #111827;
-    color: #ffffff;
-    border: 1px solid #374151;
+    background: var(--surface-secondary, var(--color-surface-2));
+    color: var(--text-primary, var(--color-text));
+    border: 1px solid var(--border-subtle, var(--color-border));
 }
 
 .bridge-panel select option,
 .ats-form select option {
-    background: #111827;
-    color: #ffffff;
+    background: var(--surface-primary, var(--color-surface));
+    color: var(--text-primary, var(--color-text));
 }
 .hero-logo {
     height: 2.75rem;

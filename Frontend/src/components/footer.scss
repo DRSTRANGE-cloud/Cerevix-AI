@@ -1,5 +1,5 @@
 .site-footer {
-    margin-top: 6rem;
+    margin-top: 0rem;
     padding: 3rem 1.5rem 2rem;
     position: relative;
     overflow: hidden;
@@ -16,13 +16,14 @@
 }
 
 .site-footer__inner {
-    width: min(1150px, 100%);
+    width: min(1200px, 100%);
     margin-inline: auto;
 
     display: flex;
     flex-direction: column;
     gap: 3rem;
 }
+.footer-wordmark { margin-bottom: 1rem; }
 
 .site-footer__top {
     display: flex;

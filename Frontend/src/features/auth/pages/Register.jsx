@@ -7,6 +7,7 @@ import { useToast } from '../../../components/toast.context'
 import { getPasswordStrength, registerSchema } from '../auth.schema'
 import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth'
+import BrandWordmark from '../../../components/BrandWordmark'
 
 const Register = () => {
     const { checkingSession, isAuthenticated, loading, handleRegister } = useAuth()
@@ -64,7 +65,7 @@ const Register = () => {
         <main className="auth-page">
             <section className="form-container" aria-labelledby="register-title">
                 <div className="auth-copy">
-                    <img src='/cerevix-logo.png' alt='Cerevix AI' className='auth-logo' />
+                    <Link to="/" aria-label="Cerevix AI home" className="auth-brand"><BrandWordmark /></Link>
                     <h1 id="register-title">Create account</h1>
                     <span>Generate focused interview preparation plans from your resume and job targets.</span>
                 </div>

@@ -7,13 +7,14 @@ import { useToast } from '../../../components/toast.context'
 import { loginSchema } from '../auth.schema'
 import "../auth.form.scss"
 import { useAuth } from '../hooks/useAuth'
+import BrandWordmark from '../../../components/BrandWordmark'
 
 const Login = ({ onAuthenticated, onCancel } = {}) => {
     const { checkingSession, isAuthenticated, loading, handleLogin } = useAuth()
     const { showToast } = useToast()
     const navigate = useNavigate()
     const location = useLocation()
-    const destination = location.state?.from || '/plans'
+    const destination = location.state?.from || '/'
     const [ serverError, setServerError ] = useState("")
     const [ showPassword, setShowPassword ] = useState(false)
     const {
@@ -60,7 +61,7 @@ const Login = ({ onAuthenticated, onCancel } = {}) => {
         <main className={`auth-page ${onAuthenticated ? 'auth-page--modal' : ''}`}>
             <section className="form-container" aria-labelledby="login-title">
                 <div className="auth-copy">
-                    <Link to="/" aria-label="Cerevix AI home"><img src='/cerevix-logo.webp' alt='Cerevix AI' className='auth-logo' /></Link>
+                    <Link to="/" aria-label="Cerevix AI home" className="auth-brand"><BrandWordmark /></Link>
                     <h1 id="login-title">Log in</h1>
                     <span>Continue building interview plans tailored to your resume and target roles.</span>
                 </div>

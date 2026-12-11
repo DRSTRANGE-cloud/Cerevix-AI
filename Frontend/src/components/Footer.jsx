@@ -1,5 +1,6 @@
 import { Link } from "react-router"
 import "./footer.scss"
+import BrandWordmark from "./BrandWordmark"
 
 export default function Footer() {
     return (
@@ -7,6 +8,7 @@ export default function Footer() {
             <div className="site-footer__inner">
                 <div className="site-footer__top">
                     <div className="site-footer__brand">
+                        <Link to="/" className="footer-wordmark" aria-label="Cerevix AI home"><BrandWordmark /></Link>
                         <p>AI-powered interview preparation built to improve resumes, mock interviews, and career momentum.</p>
                         <Link className="footer-cta" to="/">Start Preparing</Link>
                     </div>

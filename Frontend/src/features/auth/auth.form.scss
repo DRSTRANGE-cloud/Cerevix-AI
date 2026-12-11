@@ -51,13 +51,10 @@
     }
 }
 
-.auth-logo {
-    width: clamp(9rem, 42vw, 13rem);
-    height: auto;
-    max-height: 5rem;
-    object-fit: contain;
-    margin-bottom: var(--space-1);
-}
+.auth-brand { margin-bottom: var(--space-1); min-height: 2rem; }
+.auth-brand .brand-wordmark { font-size: 1.15rem; }
+.auth-page--modal { min-height: auto; padding: 0; background: transparent; }
+.auth-page--modal .form-container { border: 0; background: transparent; box-shadow: none; }
 
 .input-group {
     display: flex;
